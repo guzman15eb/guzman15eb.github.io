@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Makes the website fit correctly on phones and tablets -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Countdown Timer</title>
+
+    <!-- Connects the CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="timer-container">
+        <h1>Countdown Timer</h1>
+
+        <p class="instructions">
+            Enter the amount of time and press Start.
+        </p>
+
+        <!-- Inputs for the timer duration -->
+        <section class="time-inputs">
+            <div class="input-group">
+                <label for="minutes">Minutes</label>
+                <input
+                    type="number"
+                    id="minutes"
+                    min="0"
+                    value="1"
+                >
+            </div>
+
+            <div class="input-group">
+                <label for="seconds">Seconds</label>
+                <input
+                    type="number"
+                    id="seconds"
+                    min="0"
+                    max="59"
+                    value="0"
+                >
+            </div>
+        </section>
+
+        <!-- Displays the remaining time and timer status -->
+        <section class="timer-display-section">
+            <p id="timer-display">01:00</p>
+            <p id="status-message">Timer ready</p>
+        </section>
+
+        <!-- Timer controls -->
+        <section class="timer-buttons">
+            <button id="start-button" type="button">Start</button>
+            <button id="stop-button" type="button">Stop</button>
+            <button id="reset-button" type="button">Reset</button>
+        </section>
+    </main>
+
+    <!-- Connects the JavaScript file -->
+    <script src="script.js"></script>
+</body>
+</html>
