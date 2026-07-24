@@ -12,13 +12,13 @@ The remaining time is displayed on the page, and a message appears when the time
 
 ## Features
 
-* Enter a custom duration
-* Start, stop, or pause the countdown
-* Continue the timer after pausing
-* Reseting the timer
-* Display the remaining time in minutes and seconds
-* Show a message when the timer reaches zero
-* Responsive layout for both desktop and mobile screens
+- Create up to three countdown timers
+- Enter separate minutes and seconds for each timer
+- Start, pause, continue, and reset each timer
+- Remove timers that are no longer needed
+- Show a message when a timer reaches zero
+- Display a confetti animation when a timer finishes
+- Responsive layout for desktop and mobile screens
 
 ## Technologies Used
 
@@ -42,6 +42,5 @@ The remaining time is displayed on the page, and a message appears when the time
 
 ## Future Improvements
 
-* Adding an alert sound
-* Allow multiple timers
-* Add timer animations
+* Adding Dark Mode
+* Stopwatch Tab with Laps

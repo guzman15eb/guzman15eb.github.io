@@ -3,60 +3,37 @@
 <head>
     <meta charset="UTF-8">
 
-    <!-- Makes the website fit correctly on phones and tablets -->
+    <!-- Helps the page fit correctly on mobile devices -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Countdown Timer</title>
+    <title>Countdown Timers</title>
 
     <!-- Connects the CSS file -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <main class="timer-container">
-        <h1>Countdown Timer</h1>
+    <main class="page-container">
+        <header>
+            <h1>Countdown Timers</h1>
 
-        <p class="instructions">
-            Enter the amount of time and press Start.
-        </p>
+            <p>
+                Create up to three timers and count down to zero.
+            </p>
 
-        <!-- Inputs for the timer duration -->
-        <section class="time-inputs">
-            <div class="input-group">
-                <label for="minutes">Minutes</label>
-                <input
-                    type="number"
-                    id="minutes"
-                    min="0"
-                    value="1"
-                >
-            </div>
+            <button id="add-timer-button" type="button">
+                Add Timer
+            </button>
 
-            <div class="input-group">
-                <label for="seconds">Seconds</label>
-                <input
-                    type="number"
-                    id="seconds"
-                    min="0"
-                    max="59"
-                    value="0"
-                >
-            </div>
-        </section>
+            <p id="timer-limit-message"></p>
+        </header>
 
-        <!-- Displays the remaining time and timer status -->
-        <section class="timer-display-section">
-            <p id="timer-display">01:00</p>
-            <p id="status-message">Timer ready</p>
-        </section>
-
-        <!-- Timer controls -->
-        <section class="timer-buttons">
-            <button id="start-button" type="button">Start</button>
-            <button id="stop-button" type="button">Stop</button>
-            <button id="reset-button" type="button">Reset</button>
-        </section>
+        <!-- JavaScript adds the timer cards inside this section -->
+        <section id="timers-container"></section>
     </main>
+
+    <!-- Confetti pieces will be added here -->
+    <div id="confetti-container"></div>
 
     <!-- Connects the JavaScript file -->
     <script src="script.js"></script>
