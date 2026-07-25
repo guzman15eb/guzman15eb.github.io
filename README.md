@@ -14,10 +14,12 @@ The remaining time is displayed on the page, and a message appears when the time
 
 - Create up to three countdown timers
 - Enter separate minutes and seconds for each timer
-- Start, pause, continue, and reset each timer
-- Remove timers that are no longer needed
-- Show a message when a timer reaches zero
-- Display a confetti animation when a timer finishes
+- Start, pause, continue, reset, and remove timers
+- Display confetti when a countdown reaches zero
+- Switch between countdown timer and stopwatch tabs
+- Start, stop, and reset the stopwatch
+- Record multiple stopwatch lap times
+- Switch between light mode and dark mode
 - Responsive layout for desktop and mobile screens
 
 ## Technologies Used
@@ -26,13 +28,6 @@ The remaining time is displayed on the page, and a message appears when the time
 * CSS
 * JavaScript
 
-## How to Use
-
-1. Enter the number of minutes and seconds.
-2. Click **Start** to begin the countdown.
-3. Click **Stop** to pause the timer.
-4. Click **Start** again to continue.
-5. Click **Reset** to return to the entered time.
 
 ## Project Files
 
@@ -42,5 +37,7 @@ The remaining time is displayed on the page, and a message appears when the time
 
 ## Future Improvements
 
-* Adding Dark Mode
-* Stopwatch Tab with Laps
+* Countdown for the next San Jose Earthquakes game
+* Scheduled timers with notifications
+* Show total time of a single lap (stopwatch)
+* Timer identity (naming timers)

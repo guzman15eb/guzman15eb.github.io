@@ -1,4 +1,25 @@
-/* Includes padding and borders in the total element width */
+/* These variables make dark mode easier to create */
+:root {
+    --page-background: #eef1f5;
+    --card-background: #ffffff;
+    --main-text: #222222;
+    --secondary-text: #555555;
+    --border-color: #aaaaaa;
+    --shadow-color: rgba(0, 0, 0, 0.12);
+    --tab-background: #d9dee6;
+}
+
+/* Colors used when dark mode is active */
+body.dark-mode {
+    --page-background: #16181d;
+    --card-background: #24272e;
+    --main-text: #f5f5f5;
+    --secondary-text: #c1c1c1;
+    --border-color: #666666;
+    --shadow-color: rgba(0, 0, 0, 0.35);
+    --tab-background: #353942;
+}
+
 * {
     box-sizing: border-box;
 }
@@ -8,8 +29,13 @@ body {
     margin: 0;
     padding: 30px 20px;
 
-    background-color: #eef1f5;
+    background-color: var(--page-background);
+    color: var(--main-text);
+
     font-family: Arial, sans-serif;
+
+    /* Makes the color change smoother */
+    transition: background-color 0.3s, color 0.3s;
 }
 
 .page-container {
@@ -20,20 +46,86 @@ body {
 
 header {
     margin-bottom: 30px;
-    text-align: center;
+}
+
+/* Holds the title and dark mode button */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
 }
 
 h1 {
+    margin-bottom: 8px;
+}
+
+h2,
+h3 {
+    margin-top: 0;
+}
+
+p {
+    color: var(--secondary-text);
+}
+
+#theme-button {
+    padding: 11px 18px;
+
+    border: none;
+    border-radius: 8px;
+
+    background-color: #444b57;
+    color: white;
+
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* Navigation tabs */
+.tabs {
+    display: flex;
+    gap: 10px;
+
+    margin-top: 25px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.tab-button {
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: 8px 8px 0 0;
+
+    background-color: var(--tab-background);
+    color: var(--main-text);
+
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.active-tab {
+    background-color: #315fa5;
+    color: white;
+}
+
+/* Completely hides the inactive section */
+.hidden {
+    display: none;
+}
+
+/* Timer section heading */
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
     margin-bottom: 10px;
 }
 
-header p {
-    color: #555;
-}
-
 #add-timer-button {
-    margin-top: 10px;
-    padding: 12px 24px;
+    padding: 12px 22px;
 
     border: none;
     border-radius: 8px;
@@ -45,43 +137,37 @@ header p {
     cursor: pointer;
 }
 
-#add-timer-button:hover {
-    opacity: 0.85;
-}
-
 #add-timer-button:disabled {
-    background-color: #999;
+    background-color: #888888;
     cursor: not-allowed;
 }
 
 #timer-limit-message {
-    min-height: 20px;
-    color: #b33a3a;
+    min-height: 22px;
+    color: #c94a4a;
 }
 
-/* Holds all of the timer cards */
+/* Displays up to three timer cards */
 #timers-container {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
 }
 
-/* Individual timer card */
-.timer-card {
+.timer-card,
+.stopwatch-card {
     padding: 25px;
 
-    background-color: white;
+    background-color: var(--card-background);
     border-radius: 14px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+    box-shadow: 0 6px 18px var(--shadow-color);
 
     text-align: center;
+
+    transition: background-color 0.3s;
 }
 
-.timer-card h2 {
-    margin-top: 0;
-}
-
-/* Minute and second input area */
+/* Minute and second inputs */
 .time-inputs {
     display: flex;
     justify-content: center;
@@ -104,15 +190,19 @@ header p {
     width: 90px;
     padding: 10px;
 
-    border: 1px solid #aaa;
+    border: 1px solid var(--border-color);
     border-radius: 7px;
+
+    background-color: var(--card-background);
+    color: var(--main-text);
 
     font-size: 16px;
     text-align: center;
 }
 
-/* Large time display */
-.timer-display {
+/* Countdown and stopwatch displays */
+.timer-display,
+#stopwatch-display {
     margin: 15px 0 5px;
 
     font-size: 48px;
@@ -120,15 +210,15 @@ header p {
     letter-spacing: 2px;
 }
 
-.status-message {
+.status-message,
+#stopwatch-status {
     min-height: 22px;
     margin-bottom: 20px;
-
-    color: #555;
 }
 
-/* Start, Stop, and Reset buttons */
-.timer-buttons {
+/* Button layouts */
+.timer-buttons,
+.stopwatch-buttons {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -136,6 +226,7 @@ header p {
 }
 
 .timer-buttons button,
+.stopwatch-buttons button,
 .remove-button {
     padding: 10px 16px;
 
@@ -153,7 +244,7 @@ header p {
 
 .stop-button {
     background-color: #e5b329;
-    color: #222;
+    color: #222222;
 }
 
 .reset-button {
@@ -161,19 +252,52 @@ header p {
     color: white;
 }
 
-.remove-button {
-    margin-top: 15px;
-
-    background-color: #666;
+.lap-button {
+    background-color: #315fa5;
     color: white;
 }
 
-.timer-buttons button:hover,
-.remove-button:hover {
+.remove-button {
+    margin-top: 15px;
+
+    background-color: #666666;
+    color: white;
+}
+
+button:hover {
     opacity: 0.85;
 }
 
-/* Confetti covers the screen but does not block clicking */
+/* Stopwatch section */
+.stopwatch-card {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+#stopwatch-display {
+    font-size: 64px;
+}
+
+.lap-section {
+    margin-top: 30px;
+    text-align: left;
+}
+
+#lap-list {
+    max-height: 250px;
+    margin: 0;
+    padding-left: 40px;
+
+    overflow-y: auto;
+}
+
+#lap-list li {
+    padding: 8px 5px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* Confetti container */
 #confetti-container {
     position: fixed;
     top: 0;
@@ -188,7 +312,6 @@ header p {
     z-index: 1000;
 }
 
-/* Each confetti piece uses this animation */
 .confetti-piece {
     position: absolute;
     top: -20px;
@@ -211,24 +334,55 @@ header p {
     }
 }
 
-/* Two columns on medium-sized screens */
+/* Two timer columns on medium screens */
 @media (max-width: 850px) {
     #timers-container {
         grid-template-columns: repeat(2, 1fr);
     }
 }
 
-/* One column on smaller screens */
+/* Mobile layout */
 @media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .top-bar,
+    .section-heading {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    #theme-button,
+    #add-timer-button {
+        width: 100%;
+    }
+
+    .tabs {
+        flex-direction: column;
+        border-bottom: none;
+    }
+
+    .tab-button {
+        width: 100%;
+        border-radius: 8px;
+    }
+
     #timers-container {
         grid-template-columns: 1fr;
     }
 
-    .timer-card {
+    .timer-card,
+    .stopwatch-card {
         padding: 22px 16px;
     }
 
     .timer-display {
         font-size: 44px;
+    }
+
+    #stopwatch-display {
+        font-size: 46px;
     }
 }

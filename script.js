@@ -1,19 +1,98 @@
-// Gets the main HTML elements
-const timersContainer = document.getElementById("timers-container");
-const addTimerButton = document.getElementById("add-timer-button");
-const timerLimitMessage = document.getElementById("timer-limit-message");
-const confettiContainer = document.getElementById("confetti-container");
+// Main page elements
+const timersContainer =
+    document.getElementById("timers-container");
 
-// The project allows a maximum of three timers
+const addTimerButton =
+    document.getElementById("add-timer-button");
+
+const timerLimitMessage =
+    document.getElementById("timer-limit-message");
+
+const confettiContainer =
+    document.getElementById("confetti-container");
+
+
+// Tab elements
+const timerTab =
+    document.getElementById("timer-tab");
+
+const stopwatchTab =
+    document.getElementById("stopwatch-tab");
+
+const timerSection =
+    document.getElementById("timer-section");
+
+const stopwatchSection =
+    document.getElementById("stopwatch-section");
+
+
+// Dark mode button
+const themeButton =
+    document.getElementById("theme-button");
+
+
+// Stopwatch elements
+const stopwatchDisplay =
+    document.getElementById("stopwatch-display");
+
+const stopwatchStatus =
+    document.getElementById("stopwatch-status");
+
+const stopwatchStartButton =
+    document.getElementById("stopwatch-start");
+
+const stopwatchStopButton =
+    document.getElementById("stopwatch-stop");
+
+const stopwatchLapButton =
+    document.getElementById("stopwatch-lap");
+
+const stopwatchResetButton =
+    document.getElementById("stopwatch-reset");
+
+const lapList =
+    document.getElementById("lap-list");
+
+
+// Timer information
 const maximumTimers = 3;
-
-// Keeps track of the number used for each timer
 let nextTimerNumber = 1;
 
 
-// Creates and adds a new timer card
+// Changes between light and dark mode
+function changeTheme() {
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+        themeButton.textContent = "Light Mode";
+    } else {
+        themeButton.textContent = "Dark Mode";
+    }
+}
+
+
+// Shows the countdown timer section
+function showTimerSection() {
+    timerSection.classList.remove("hidden");
+    stopwatchSection.classList.add("hidden");
+
+    timerTab.classList.add("active-tab");
+    stopwatchTab.classList.remove("active-tab");
+}
+
+
+// Shows the stopwatch section
+function showStopwatchSection() {
+    stopwatchSection.classList.remove("hidden");
+    timerSection.classList.add("hidden");
+
+    stopwatchTab.classList.add("active-tab");
+    timerTab.classList.remove("active-tab");
+}
+
+
+// Creates one countdown timer
 function createTimer() {
-    // Stops the user from adding more than three timers
     if (timersContainer.children.length >= maximumTimers) {
         timerLimitMessage.textContent =
             "You can only create up to three timers.";
@@ -21,7 +100,6 @@ function createTimer() {
         return;
     }
 
-    // Creates the timer card
     const timerCard = document.createElement("article");
     timerCard.classList.add("timer-card");
 
@@ -31,6 +109,7 @@ function createTimer() {
         <div class="time-inputs">
             <div class="input-group">
                 <label>Minutes</label>
+
                 <input
                     class="minutes-input"
                     type="number"
@@ -41,6 +120,7 @@ function createTimer() {
 
             <div class="input-group">
                 <label>Seconds</label>
+
                 <input
                     class="seconds-input"
                     type="number"
@@ -75,7 +155,7 @@ function createTimer() {
 
     timersContainer.appendChild(timerCard);
 
-    // Gets the elements from the newly created timer
+    // Gets elements inside this timer card
     const minutesInput =
         timerCard.querySelector(".minutes-input");
 
@@ -100,19 +180,18 @@ function createTimer() {
     const removeButton =
         timerCard.querySelector(".remove-button");
 
-    // Stores information for this timer only
+    // Each timer has its own values
     let timerInterval = null;
     let timeLeft = 60;
     let originalTime = 60;
     let timerStarted = false;
 
 
-    // Reads the time entered into this timer
+    // Reads the minutes and seconds
     function getEnteredTime() {
         const minutes = Number(minutesInput.value);
         const seconds = Number(secondsInput.value);
 
-        // Makes sure the values are valid
         if (
             Number.isNaN(minutes) ||
             Number.isNaN(seconds) ||
@@ -123,12 +202,11 @@ function createTimer() {
             return -1;
         }
 
-        // Converts the total time into seconds
         return (minutes * 60) + seconds;
     }
 
 
-    // Updates the large timer display
+    // Updates the countdown display
     function updateDisplay() {
         const minutes = Math.floor(timeLeft / 60);
         const seconds = timeLeft % 60;
@@ -144,14 +222,12 @@ function createTimer() {
     }
 
 
-    // Starts or continues this timer
+    // Starts or continues the timer
     function startTimer() {
-        // Prevents multiple intervals from starting
         if (timerInterval !== null) {
             return;
         }
 
-        // Reads the inputs when beginning a new countdown
         if (timerStarted === false) {
             const enteredTime = getEnteredTime();
 
@@ -178,13 +254,11 @@ function createTimer() {
 
         statusMessage.textContent = "Timer running";
 
-        // Counts down once every second
         timerInterval = setInterval(function () {
             timeLeft = timeLeft - 1;
 
             updateDisplay();
 
-            // Stops when the timer reaches zero
             if (timeLeft <= 0) {
                 clearInterval(timerInterval);
 
@@ -193,14 +267,13 @@ function createTimer() {
 
                 statusMessage.textContent = "Time is up!";
 
-                // Starts the confetti animation
                 launchConfetti();
             }
         }, 1000);
     }
 
 
-    // Pauses this timer
+    // Pauses the timer
     function stopTimer() {
         if (timerInterval === null) {
             statusMessage.textContent =
@@ -216,7 +289,7 @@ function createTimer() {
     }
 
 
-    // Resets this timer to its entered duration
+    // Resets the timer
     function resetTimer() {
         clearInterval(timerInterval);
 
@@ -241,9 +314,8 @@ function createTimer() {
     }
 
 
-    // Changes the display while the user edits the inputs
+    // Updates the display when inputs change
     function updateInputTime() {
-        // Does not change the display during an active timer
         if (timerStarted === true) {
             return;
         }
@@ -261,7 +333,7 @@ function createTimer() {
     }
 
 
-    // Removes this timer card
+    // Removes the timer card
     function removeTimer() {
         clearInterval(timerInterval);
 
@@ -272,7 +344,6 @@ function createTimer() {
     }
 
 
-    // Adds the button and input events
     startButton.addEventListener("click", startTimer);
     stopButton.addEventListener("click", stopTimer);
     resetButton.addEventListener("click", resetTimer);
@@ -283,7 +354,6 @@ function createTimer() {
 
     nextTimerNumber = nextTimerNumber + 1;
 
-    // Disables the Add Timer button after reaching three
     if (timersContainer.children.length >= maximumTimers) {
         addTimerButton.disabled = true;
 
@@ -293,7 +363,7 @@ function createTimer() {
 }
 
 
-// Creates the confetti animation
+// Creates confetti when a timer reaches zero
 function launchConfetti() {
     const colors = [
         "#ff4d4d",
@@ -304,28 +374,23 @@ function launchConfetti() {
         "#ff66b3"
     ];
 
-    // Creates 60 small confetti pieces
     for (let i = 0; i < 60; i++) {
         const confettiPiece =
             document.createElement("div");
 
         confettiPiece.classList.add("confetti-piece");
 
-        // Places each piece at a random horizontal location
         confettiPiece.style.left =
             Math.random() * 100 + "vw";
 
-        // Picks a random color
         const randomColor =
             colors[Math.floor(Math.random() * colors.length)];
 
         confettiPiece.style.backgroundColor = randomColor;
 
-        // Gives each piece a slightly different delay
         confettiPiece.style.animationDelay =
             Math.random() * 0.4 + "s";
 
-        // Changes the size slightly
         confettiPiece.style.width =
             6 + Math.random() * 8 + "px";
 
@@ -334,7 +399,6 @@ function launchConfetti() {
 
         confettiContainer.appendChild(confettiPiece);
 
-        // Removes the piece after the animation finishes
         setTimeout(function () {
             confettiPiece.remove();
         }, 3000);
@@ -342,8 +406,157 @@ function launchConfetti() {
 }
 
 
-// Adds another timer when the button is clicked
+/* -----------------------------
+   Stopwatch code
+------------------------------ */
+
+let stopwatchInterval = null;
+let stopwatchTime = 0;
+let lapNumber = 1;
+
+
+// Converts milliseconds into minutes, seconds, and hundredths
+function formatStopwatchTime(time) {
+    const totalHundredths = Math.floor(time / 10);
+
+    const minutes =
+        Math.floor(totalHundredths / 6000);
+
+    const seconds =
+        Math.floor((totalHundredths % 6000) / 100);
+
+    const hundredths =
+        totalHundredths % 100;
+
+    const minutesText =
+        String(minutes).padStart(2, "0");
+
+    const secondsText =
+        String(seconds).padStart(2, "0");
+
+    const hundredthsText =
+        String(hundredths).padStart(2, "0");
+
+    return (
+        minutesText +
+        ":" +
+        secondsText +
+        ":" +
+        hundredthsText
+    );
+}
+
+
+// Updates the stopwatch display
+function updateStopwatchDisplay() {
+    stopwatchDisplay.textContent =
+        formatStopwatchTime(stopwatchTime);
+}
+
+
+// Starts the stopwatch
+function startStopwatch() {
+    if (stopwatchInterval !== null) {
+        return;
+    }
+
+    stopwatchStatus.textContent = "Stopwatch running";
+
+    stopwatchInterval = setInterval(function () {
+        stopwatchTime = stopwatchTime + 10;
+
+        updateStopwatchDisplay();
+    }, 10);
+}
+
+
+// Stops the stopwatch
+function stopStopwatch() {
+    if (stopwatchInterval === null) {
+        stopwatchStatus.textContent =
+            "Stopwatch is not running.";
+
+        return;
+    }
+
+    clearInterval(stopwatchInterval);
+    stopwatchInterval = null;
+
+    stopwatchStatus.textContent = "Stopwatch paused";
+}
+
+
+// Records the current stopwatch time
+function recordLap() {
+    if (stopwatchTime === 0) {
+        stopwatchStatus.textContent =
+            "Start the stopwatch before adding a lap.";
+
+        return;
+    }
+
+    const lapItem = document.createElement("li");
+
+    lapItem.textContent =
+        "Lap " +
+        lapNumber +
+        " — " +
+        formatStopwatchTime(stopwatchTime);
+
+    lapList.appendChild(lapItem);
+
+    lapNumber = lapNumber + 1;
+
+    stopwatchStatus.textContent = "Lap recorded";
+}
+
+
+// Resets the stopwatch and removes all laps
+function resetStopwatch() {
+    clearInterval(stopwatchInterval);
+
+    stopwatchInterval = null;
+    stopwatchTime = 0;
+    lapNumber = 1;
+
+    lapList.innerHTML = "";
+
+    updateStopwatchDisplay();
+
+    stopwatchStatus.textContent = "Stopwatch reset";
+}
+
+
+// Main page events
+themeButton.addEventListener("click", changeTheme);
+
+timerTab.addEventListener("click", showTimerSection);
+stopwatchTab.addEventListener("click", showStopwatchSection);
+
 addTimerButton.addEventListener("click", createTimer);
+
+
+// Stopwatch button events
+stopwatchStartButton.addEventListener(
+    "click",
+    startStopwatch
+);
+
+stopwatchStopButton.addEventListener(
+    "click",
+    stopStopwatch
+);
+
+stopwatchLapButton.addEventListener(
+    "click",
+    recordLap
+);
+
+stopwatchResetButton.addEventListener(
+    "click",
+    resetStopwatch
+);
+
 
 // Creates the first timer when the page loads
 createTimer();

@@ -3,39 +3,128 @@
 <head>
     <meta charset="UTF-8">
 
-    <!-- Helps the page fit correctly on mobile devices -->
+    <!-- Helps the page display correctly on phones -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Countdown Timers</title>
+    <title>Timer and Stopwatch</title>
 
-    <!-- Connects the CSS file -->
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
     <main class="page-container">
+
         <header>
-            <h1>Countdown Timers</h1>
+            <div class="top-bar">
+                <div>
+                    <h1>Timer and Stopwatch</h1>
+                    <p>Choose a countdown timer or stopwatch.</p>
+                </div>
 
-            <p>
-                Create up to three timers and count down to zero.
-            </p>
+                <!-- Changes between light and dark mode -->
+                <button id="theme-button" type="button">
+                    Dark Mode
+                </button>
+            </div>
 
-            <button id="add-timer-button" type="button">
-                Add Timer
-            </button>
+            <!-- Buttons used to switch between sections -->
+            <nav class="tabs">
+                <button
+                    id="timer-tab"
+                    class="tab-button active-tab"
+                    type="button"
+                >
+                    Countdown Timer
+                </button>
 
-            <p id="timer-limit-message"></p>
+                <button
+                    id="stopwatch-tab"
+                    class="tab-button"
+                    type="button"
+                >
+                    Stopwatch
+                </button>
+            </nav>
         </header>
 
-        <!-- JavaScript adds the timer cards inside this section -->
-        <section id="timers-container"></section>
+        <!-- Countdown timer section -->
+        <section id="timer-section">
+            <div class="section-heading">
+                <div>
+                    <h2>Countdown Timers</h2>
+                    <p>Create up to three separate timers.</p>
+                </div>
+
+                <button id="add-timer-button" type="button">
+                    Add Timer
+                </button>
+            </div>
+
+            <p id="timer-limit-message"></p>
+
+            <!-- JavaScript adds timer cards here -->
+            <div id="timers-container"></div>
+        </section>
+
+        <!-- Stopwatch section -->
+        <section id="stopwatch-section" class="hidden">
+            <div class="stopwatch-card">
+                <h2>Stopwatch</h2>
+
+                <p id="stopwatch-display">00:00:00</p>
+
+                <p id="stopwatch-status">
+                    Stopwatch ready
+                </p>
+
+                <div class="stopwatch-buttons">
+                    <button
+                        id="stopwatch-start"
+                        class="start-button"
+                        type="button"
+                    >
+                        Start
+                    </button>
+
+                    <button
+                        id="stopwatch-stop"
+                        class="stop-button"
+                        type="button"
+                    >
+                        Stop
+                    </button>
+
+                    <button
+                        id="stopwatch-lap"
+                        class="lap-button"
+                        type="button"
+                    >
+                        Lap
+                    </button>
+
+                    <button
+                        id="stopwatch-reset"
+                        class="reset-button"
+                        type="button"
+                    >
+                        Reset
+                    </button>
+                </div>
+
+                <div class="lap-section">
+                    <h3>Laps</h3>
+
+                    <ol id="lap-list">
+                        <!-- Lap times appear here -->
+                    </ol>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Confetti pieces will be added here -->
+    <!-- Confetti pieces appear inside this container -->
     <div id="confetti-container"></div>
 
-    <!-- Connects the JavaScript file -->
     <script src="script.js"></script>
 </body>
 </html>
